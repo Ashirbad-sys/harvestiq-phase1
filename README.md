@@ -1,1 +1,1 @@
-# harvestiq-phase1
+# HarvestIQ Phase 1 
