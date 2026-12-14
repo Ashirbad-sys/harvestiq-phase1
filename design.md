@@ -129,6 +129,9 @@ The proposed workflow consists of:
 | Containerization | Docker | Reproducible execution environment |
 | CI/CD | GitHub Actions | Automated checks and testing |
 
+The project team will select the specific data processing and validation libraries before implementation. 
+The selected tools must comply with the technology requirements in BRD Annexure A.1.
+
 ### 3.3 Reproducibility
 
 - The complete pipeline must be executable using one command.
@@ -167,6 +170,9 @@ The system will calculate business measures using standardized and validated pur
 - Calculate the total amount paid above or below the market benchmark.
 - Perform comparisons using the agreed moisture-adjusted weight basis.
 
+**Requirement clarification:** BRD R13 refers to the Rajkot modal price, while Business Rule 4 specifies grade-wise benchmark prices (Fine: maximum, Medium: modal, Kala: minimum).
+The project team must confirm the intended interpretation before finalizing the comparison logic.
+
 ### 4.3 Moisture Analysis
 
 - Record moisture readings for every purchase.
@@ -174,12 +180,14 @@ The system will calculate business measures using standardized and validated pur
 - Compare recorded deductions against expected deductions.
 - Identify transactions where actual deductions are higher or lower than the expected deductions.
 - Calculate average moisture by week.
-- Where suitable rainfall data is available, compare weekly moisture levels with rain days.
+- Where suitable rainfall data is available, compare weekly moisture levels with rain days (optional).
 
 ### 4.4 Payment Analysis
 
 - Calculate the number of days between purchase and payment.
-- Analyze payment delays across purchase transactions.
+-Payment delay calculations depend on the availability of a reliable payment-date field.
+-The source schema must be verified before implementation.
+-If payment dates are unavailable, clarification must be requested from the client.
 - Identify transactions with longer payment periods.
 
 ### 4.5 Additional Measures
@@ -244,6 +252,8 @@ The system will implement automated data quality checks to ensure the accuracy, 
   3. Set aside with a documented reason.
 - Generate monthly reconciliation summaries.
 - Ensure that no source records are silently dropped.
+- Generate a row-level reconciliation report containing source file, transaction identifier, processing status and correction or exclusion reason.
+
 
 ### 5.5 Public Market Data Validation
 
@@ -349,6 +359,13 @@ Data loading and analytical calculations affected by unresolved business rules m
 
 The project team will update this document when written client responses are received.
 
+### 7.5 Additional Technical Clarifications
+
+| No. | Clarification Required | Reason | Status |
+|---|---|---|---|
+| 1 | Confirm whether payment dates are available in the source data. | Required for payment delay calculations. | Pending verification |
+| 2 | Confirm the intended market benchmark interpretation under R13 and Business Rule 4. | Avoid inconsistent market price comparisons. | Pending clarification |
+
 ## 8. Client Approval
 
 ### 8.1 Design Document Submission
@@ -392,6 +409,10 @@ The actual submission date and written approval date will be recorded when recei
 
 ### 8.4 Development Control
 
+- Load all twelve monthly files.
+- Reconcile their record counts.
+- Join one month of public market prices.
+  
 Development beyond the first data slice must remain paused until written approval is received from the client.
 
 The first working data slice is scheduled for 22 December 2026 and includes loading all twelve monthly files with reconciled record counts and joining one month of public market prices.
