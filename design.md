@@ -250,4 +250,37 @@ GitHub Actions will execute automated tests whenever changes are submitted throu
 
 ## 7. Open Questions
 
+The following business and data interpretation questions remain unresolved in the Business Requirements Document.
+
+These questions must be clarified with the client before implementing the corresponding business rules.
+
+### 7.1 Pending Client Clarifications
+
+| No. | Open Question | Responsible Person | Due Date | Status |
+|---|---|---|---|---|
+| 1 | What value should be assigned to moisture recorded as "High" without a numerical value? | GA – Purchase Supervisor | Before loading | Pending |
+| 2 | Should broker purchases be compared using the same methodology as farmer purchases? | MV – Managing Director | 19 December 2026 | Pending |
+| 3 | Does a deduction recorded as "1%" represent a percentage of weight or one percentage point of moisture? | GA – Purchase Supervisor | Before loading | Pending |
+| 4 | Which APMC should be considered the market benchmark for purchases at the Gondal yard? | HP – Finance Head | 19 December 2026 | Pending |
+
+### 7.2 Clarification and Communication Process
+
+- The project team is responsible for following up on all open questions.
+- Questions must be submitted to Hetal Patel through the Team Workspace.
+- Client responses will be documented and treated as part of the project requirements.
+- No unresolved business rule will be implemented using an unsupported assumption.
+- Decisions affecting calculations must be documented in the repository decision log.
+
+### 7.3 Handling Overdue Questions
+
+Any open question that remains unresolved after its due date must be included in the Friday project status report.
+
+The report will identify the pending question, responsible person and its impact on project progress.
+
+### 7.4 Implementation Dependency
+
+Data loading and analytical calculations affected by unresolved business rules must follow the agreed clarification process.
+
+The project team will update this document when written client responses are received.
+
 ## 8. Client Approval
