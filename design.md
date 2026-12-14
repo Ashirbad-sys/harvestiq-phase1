@@ -141,6 +141,77 @@ Calculations involving unresolved business rules will remain pending client clar
 
 ## 5. Data Quality Checks
 
+The system will implement automated data quality checks to ensure the accuracy, consistency and reliability of client and public market data.
+
+### 5.1 Input Data Validation
+
+- Verify that all twelve monthly ledger files are available.
+- Check that required columns are present in each file.
+- Validate transaction date formats.
+- Validate transaction types and identify unsupported values.
+- Check quantity and unit consistency.
+- Validate purchase rates and their corresponding units.
+- Identify missing and invalid moisture readings.
+- Identify missing or inconsistent deduction values.
+
+### 5.2 Duplicate and Test Record Checks
+
+- Identify exact duplicate transaction records.
+- Identify test records that should not be included in analysis.
+- Set aside identified records with documented reasons.
+- Maintain a record of all excluded transactions.
+
+### 5.3 Business Rule Validation
+
+- Verify quantity conversions into quintals.
+- Validate rate conversion using the agreed ₹3,000 threshold.
+- Check moisture deductions against the agreed 8% standard.
+- Verify grade-wise market benchmark selection.
+- Identify records that do not follow the agreed business rules.
+
+### 5.4 Data Reconciliation
+
+- Compare the number of records in each monthly source file against the processed records.
+- Account for every source row as one of the following:
+  1. Loaded without correction.
+  2. Loaded with a documented correction.
+  3. Set aside with a documented reason.
+- Generate monthly reconciliation summaries.
+- Ensure that no source records are silently dropped.
+
+### 5.5 Public Market Data Validation
+
+- Verify market names and commodity information.
+- Validate daily modal prices and arrivals.
+- Record the source and download date of public data.
+- Identify missing dates separately for Rajkot and Gondal APMCs.
+- Do not silently fill missing market prices.
+
+### 5.6 Privacy and Security Checks
+
+- Ensure farmer names and mobile numbers do not appear in processed outputs.
+- Use anonymized farmer codes.
+- Keep original raw files outside version control.
+- Prevent personal information from appearing in dashboards, reports, logs and screenshots.
+
+### 5.7 Validation Failure Handling
+
+- Run automated validation checks during every pipeline execution.
+- Stop processing when a mandatory validation check fails.
+- Display clear error messages identifying the failed check.
+- Maintain logs of validation failures and corrective actions.
+- Run automated tests for validation rules and business measures during pull requests.
+
+### 5.8 Data Quality Reporting
+
+A data quality note will document:
+
+- Every data quality issue identified.
+- The handling or correction applied.
+- The number of records affected.
+- Records excluded from analytical processing and their reasons.
+- Monthly reconciliation results.
+
 ## 6. Technology Stack
 
 ## 7. Open Questions
