@@ -79,6 +79,66 @@ The proposed workflow consists of:
 
 ## 4. Business Measures
 
+The system will calculate business measures using standardized and validated purchase records.
+
+### 4.1 Purchase Measures
+
+| Measure | Definition |
+|---|---|
+| Total Purchase Quantity | Total kapas purchased, standardized in quintals. |
+| Average Purchase Rate | Average purchase rate expressed in rupees per quintal. |
+| Daily Purchase Volume | Total purchase quantity grouped by transaction date. |
+| Weekly Purchase Volume | Total purchase quantity grouped by week. |
+| Grade-wise Purchase Rate | Purchase rate grouped by Fine, Medium and Kala grades. |
+
+### 4.2 Market Price Comparison
+
+- Compare each purchase with the corresponding Rajkot APMC daily modal price.
+- Fine grade purchases will be compared with the Rajkot maximum price.
+- Medium grade purchases will be compared with the Rajkot modal price.
+- Kala grade purchases will be compared with the Rajkot minimum price.
+- Calculate the price difference in rupees per quintal.
+- Calculate the total amount paid above or below the market benchmark.
+- Perform comparisons using the agreed moisture-adjusted weight basis.
+
+### 4.3 Moisture Analysis
+
+- Record moisture readings for every purchase.
+- Calculate expected weight deductions using the agreed 8% standard moisture rule.
+- Compare recorded deductions against expected deductions.
+- Identify transactions where actual deductions are higher or lower than the expected deductions.
+- Calculate average moisture by week.
+- Where suitable rainfall data is available, compare weekly moisture levels with rain days.
+
+### 4.4 Payment Analysis
+
+- Calculate the number of days between purchase and payment.
+- Analyze payment delays across purchase transactions.
+- Identify transactions with longer payment periods.
+
+### 4.5 Additional Measures
+
+- Purchase volume by village and week.
+- Farmer-wise and broker-wise purchase analysis using identification codes.
+- Lint and cottonseed sales displayed for business context only.
+
+### 4.6 Calculation Standards
+
+The following business rules will be applied:
+
+| Rule | Calculation |
+|---|---|
+| Man to Kg | 1 Man = 20 kg |
+| Quintal to Kg | 1 Quintal = 100 kg |
+| Man to Quintal | 1 Man = 0.2 Quintal |
+| Rate conversion | Rate below ₹3,000 is treated as per Man and multiplied by 5; otherwise, treated as per Quintal. |
+| Standard moisture | 8% |
+| Moisture deduction | 1% of weight for each full percentage point above 8%. |
+
+All measures will be defined once and calculated in a centralized location to maintain consistency across reports and dashboards.
+
+Calculations involving unresolved business rules will remain pending client clarification.
+
 ## 5. Data Quality Checks
 
 ## 6. Technology Stack
