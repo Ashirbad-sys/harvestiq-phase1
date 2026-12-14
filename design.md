@@ -2,6 +2,72 @@
 
 ## 1. Project Overview
 
+### 1.1 Project Background
+
+HarvestIQ is a Kapas Procurement Analytics solution developed for Saurashtra Cotton Ginning and Pressing Pvt. Ltd., located in Gondal, Rajkot, Gujarat.
+
+The factory purchases raw cotton (kapas) from farmers and brokers during the cotton season. Currently, purchase records are maintained in monthly ledger files, while purchase rates, quantities and moisture deductions are recorded using different formats and units.
+
+The client wants better visibility into procurement costs, market price differences, moisture-related deductions and payment delays.
+
+### 1.2 Project Objectives
+
+The primary objective of HarvestIQ Release 1.0 is to develop a reliable data analytics solution that will:
+
+- Consolidate and validate twelve months of historical kapas purchase records.
+- Compare factory purchase prices against Rajkot APMC daily market prices on a standardized moisture basis.
+- Measure moisture-related weight deductions consistently.
+- Identify whether the factory pays above or below market prices and calculate the total difference.
+- Analyze weekly purchase volumes and payment delays.
+- Present actionable procurement insights through an interactive dashboard.
+
+### 1.3 Project Scope
+
+**Included in Release 1.0:**
+
+- Loading and validation of twelve monthly purchase ledger files.
+- Collection of Agmarknet daily cotton prices and arrivals for Rajkot and Gondal APMCs.
+- Data cleaning, standardization and transformation.
+- Development of analytical tables and business measures.
+- Moisture and market price analysis.
+- Streamlit dashboard development.
+- Findings report and data quality documentation.
+
+**Excluded from Release 1.0:**
+
+- Cotton price and market arrival forecasting.
+- Bale stock analysis.
+- Batch-level ginning out-turn calculations.
+
+Forecasting is planned for Release 2.0.
+
+### 1.4 Expected Deliverables
+
+The expected Release 1.0 deliverables include:
+
+- Cleaned and validated analytical datasets.
+- Reproducible data processing pipeline.
+- Interactive Streamlit dashboard.
+- Data quality note.
+- Findings report.
+- Technical design document.
+- Release documentation and demonstration video.
+
+### 1.5 Project Information
+
+| Attribute | Details |
+|---|---|
+| Project Name | HarvestIQ |
+| Project Code | HarvestIQ |
+| Client | Saurashtra Cotton Ginning and Pressing Pvt. Ltd. |
+| Location | Gondal, Rajkot, Gujarat |
+| Project Type | Kapas Procurement Analytics |
+| Release | 1.0 |
+| Data Period | December 2025 – November 2026 |
+| Total Source Records | 4,235 |
+| Primary Users | Managing Director, Finance, Accountant and Purchase Supervisor |
+| Dashboard Technology | Streamlit |
+
 ## 2. Data Flow
 
 ### 2.1 Input Files
