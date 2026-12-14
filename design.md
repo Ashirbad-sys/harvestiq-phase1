@@ -214,6 +214,40 @@ A data quality note will document:
 
 ## 6. Technology Stack
 
+The HarvestIQ Release 1.0 solution will use the technology stack specified by LogicVeda Technologies.
+
+### 6.1 Core Technologies
+
+| Technology | Purpose |
+|---|---|
+| Python 3.11+ | Core programming and pipeline execution |
+| Pandas / Polars | Data cleaning, transformation and processing |
+| DuckDB | SQL-based analytical queries |
+| Parquet | Storage of cleaned analytical datasets |
+| Pandera / Great Expectations | Automated data quality validation |
+| Streamlit | Interactive business dashboard |
+| Docker | Reproducible application environment |
+| GitHub Actions | Continuous integration and automated testing |
+
+### 6.2 Development Tools
+
+- Git and GitHub for version control.
+- Reviewed pull requests for code integration.
+- Automated tests for every validation rule and business measure.
+- A repository-based decision log to document important technical and business decisions.
+
+### 6.3 Release 1.0 Technology Scope
+
+Release 1.0 focuses on historical data processing, validation, analytical measures and dashboard development.
+
+Forecasting technologies including scikit-learn, Statsmodels, LightGBM and MLflow are reserved for Release 2.0 and are outside the current implementation scope.
+
+### 6.4 Reproducible Execution
+
+The complete application must be reproducible using Docker and a documented execution command.
+
+GitHub Actions will execute automated tests whenever changes are submitted through pull requests.
+
 ## 7. Open Questions
 
 ## 8. Client Approval
