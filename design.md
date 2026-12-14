@@ -37,6 +37,46 @@ These tables will support the analytical measures and Streamlit dashboard.
 
 ## 3. Data Architecture
 
+### 3.1 Proposed Architecture
+
+The solution will follow a modular data processing architecture using Python, Parquet, DuckDB and Streamlit.
+
+The proposed workflow consists of:
+
+1. **Data Ingestion:** Load the twelve monthly client ledger exports and public Agmarknet market data using Python.
+2. **Data Processing:** Use Pandas or Polars to standardize dates, transaction types, quantities, rates and moisture-related fields.
+3. **Data Validation:** Apply Pandera or Great Expectations to validate data types, business rules, duplicates and column-level constraints.
+4. **Data Storage:** Store cleaned and validated datasets in Parquet format.
+5. **Data Querying:** Use DuckDB to query Parquet datasets and generate analytical results.
+6. **Dashboard:** Use Streamlit to present purchase analysis, market price comparisons, moisture deductions and payment delays.
+
+### 3.2 Technology Components
+
+| Component | Technology | Purpose |
+|---|---|---|
+| Programming | Python 3.11+ | Data processing and pipeline execution |
+| Data Processing | Pandas / Polars | Data cleaning and transformation |
+| Data Validation | Pandera / Great Expectations | Data quality checks |
+| Storage | Parquet | Structured analytical data storage |
+| Query Engine | DuckDB | Analytical SQL queries |
+| Dashboard | Streamlit | Interactive business dashboard |
+| Containerization | Docker | Reproducible execution environment |
+| CI/CD | GitHub Actions | Automated checks and testing |
+
+### 3.3 Reproducibility
+
+- The complete pipeline must be executable using one command.
+- Original raw files must remain unchanged.
+- All data corrections must be implemented through documented code rules.
+- Running the pipeline twice on a clean environment must produce consistent outputs.
+- Automated tests must run on every pull request.
+
+### 3.4 Performance and Accessibility
+
+- The dashboard should open in under five seconds on an ordinary laptop.
+- The dashboard must support mobile screen sizes.
+- Data processing and analytical queries should be structured for efficient execution.
+
 ## 4. Business Measures
 
 ## 5. Data Quality Checks
