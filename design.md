@@ -284,3 +284,58 @@ Data loading and analytical calculations affected by unresolved business rules m
 The project team will update this document when written client responses are received.
 
 ## 8. Client Approval
+
+### 8.1 Design Document Submission
+
+The completed technical design document will be submitted to the client for review and approval.
+
+| Item | Details |
+|---|---|
+| Client | Saurashtra Cotton Ginning and Pressing Pvt. Ltd. |
+| Client Contact | Hetal Patel – Finance Head |
+| Submission Channel | Team Workspace |
+| Target Submission Date | 19 December 2026 |
+| Document Status | Draft – Pending Submission |
+| Approval Status | Pending |
+
+### 8.2 Client Review and Approval
+
+The client will review the proposed design, including:
+
+- Data ingestion and processing methodology.
+- Data cleaning and validation rules.
+- Proposed analytical tables.
+- Business measures and calculation standards.
+- Technology architecture.
+- Data privacy and security requirements.
+- Handling of unresolved business questions.
+
+Any requested changes will be documented and incorporated into the design where agreed.
+
+### 8.3 Approval Tracking
+
+| Activity | Status |
+|---|---|
+| Technical design document preparation | In Progress |
+| Submission to client | Pending |
+| Client review | Pending |
+| Written client approval | Pending |
+| Approval date recorded | Pending |
+
+The actual submission date and written approval date will be recorded when received.
+
+### 8.4 Development Control
+
+Development beyond the first data slice must remain paused until written approval is received from the client.
+
+The first working data slice is scheduled for 22 December 2026 and includes loading all twelve monthly files with reconciled record counts and joining one month of public market prices.
+
+No further development beyond the permitted first slice will proceed without documented client approval.
+
+### 8.5 Change Management
+
+Any changes requested by the client will be documented with their estimated impact, effort and risk.
+
+The project team must respond to a change request within two working days, as specified in the BRD.
+
+All approved decisions and changes will be maintained in the repository decision log.
