@@ -68,6 +68,82 @@ The expected Release 1.0 deliverables include:
 | Primary Users | Managing Director, Finance, Accountant and Purchase Supervisor |
 | Dashboard Technology | Streamlit |
 
+## Data Architecture and Processing Layers
+
+HarvestIQ follows a layered data-processing architecture to maintain source-data integrity, ensure traceability, and separate original records from transformed analytical data.
+
+### 1. Raw Data Layer
+
+The Raw Layer stores the original monthly purchase files exactly as received from the client.
+
+Key principles:
+- Original files are preserved without modifying source values.
+- Each file is identified by its original filename.
+- Source row numbers are retained for traceability.
+- File-level metadata, including filename, reporting month, upload date, and record count, is maintained.
+- Original records remain available for audit and reconciliation.
+
+### 2. Staging Layer
+
+The Staging Layer handles data standardization, validation, and transformation.
+
+Activities include:
+- Standardizing column names.
+- Normalizing date formats.
+- Converting numeric fields into consistent data types.
+- Standardizing quantity and rate units.
+- Identifying missing and invalid values.
+- Detecting potential duplicate transactions.
+- Applying approved business rules.
+- Recording corrections and validation failures.
+
+Original values must remain traceable alongside transformed values.
+
+### 3. Analytical Layer
+
+The Analytical Layer contains structured tables prepared for reporting and business analysis.
+
+It includes:
+- Purchases
+- Farmers
+- Brokers
+- Markets
+- Calendar
+- Daily_Public_Price
+
+Only records that satisfy the applicable processing and validation rules are included in the relevant analytical datasets. Records requiring review or exclusion remain documented in the processing audit.
+
+### Processing Workflow
+
+```text
+12 Monthly Purchase Files
+          |
+          v
+     Raw Data Layer
+          |
+          v
+    Staging Layer
+          |
+          v
+  Standardization
+          |
+          v
+ Data Validation Checks
+          |
+          v
+ Approved Transformations
+          |
+          v
+   Analytical Layer
+          |
+          v
+ Business Measures & Reports
+```
+
+### Data Integrity Principle
+
+No original source record will be silently discarded or overwritten. Every source row must have a documented processing outcome, and all corrections or exclusions must be traceable to the original file and row number.
+
 ## 2. Data Flow
 
 ### 2.1 Input Files
@@ -100,6 +176,128 @@ The proposed analytical data model will contain:
 6. **Daily Public Price Table:** Daily Agmarknet modal prices and arrivals by market.
 
 These tables will support the analytical measures and Streamlit dashboard.
+
+## Database Schema and Data Dictionary
+
+The proposed analytical database uses a relational structure to organize purchase transactions, business entities, market information, and time-based reporting.
+
+### 2.1 Purchases Table
+
+**Purpose:** Stores individual cotton procurement transactions.
+
+| Column | Data Type | Description |
+|---|---|---|
+| purchase_id | VARCHAR | Unique purchase record identifier |
+| source_file_id | VARCHAR | Reference to original source file |
+| source_row_number | INTEGER | Original Excel row number |
+| purchase_date | DATE | Transaction date |
+| farmer_id | VARCHAR | Farmer reference |
+| broker_id | VARCHAR | Broker reference |
+| market_id | INTEGER | Market reference, where available |
+| original_quantity | DECIMAL | Original recorded quantity |
+| original_quantity_unit | VARCHAR | Original quantity unit |
+| quantity_kg | DECIMAL | Standardized quantity in kilograms |
+| quantity_quintal | DECIMAL | Standardized quantity in quintals |
+| original_rate | DECIMAL | Original recorded purchase rate |
+| original_rate_unit | VARCHAR | Original rate unit |
+| standardized_rate | DECIMAL | Standardized rate per quintal |
+| moisture_percentage | DECIMAL | Recorded moisture percentage |
+| deduction_kg | DECIMAL | Calculated moisture deduction |
+| net_quantity_kg | DECIMAL | Quantity after applicable deductions |
+| grade | VARCHAR | Cotton grade or classification |
+| processing_status | VARCHAR | Loaded, Corrected, or Excluded |
+
+### 2.2 Farmers Table
+
+**Purpose:** Stores farmer-related reference information.
+
+| Column | Data Type | Description |
+|---|---|---|
+| farmer_id | VARCHAR | Unique farmer identifier |
+| farmer_name | VARCHAR | Farmer name, subject to privacy controls |
+| village | VARCHAR | Farmer village |
+| taluka | VARCHAR | Taluka |
+| district | VARCHAR | District |
+| created_at | TIMESTAMP | Record creation timestamp |
+
+### 2.3 Brokers Table
+
+**Purpose:** Maintains broker reference information.
+
+| Column | Data Type | Description |
+|---|---|---|
+| broker_id | VARCHAR | Unique broker identifier |
+| broker_name | VARCHAR | Broker name |
+| village | VARCHAR | Associated village, where available |
+| created_at | TIMESTAMP | Record creation timestamp |
+
+### 2.4 Markets Table
+
+**Purpose:** Maintains standardized market information and external market identifiers.
+
+| Column | Data Type | Description |
+|---|---|---|
+| market_id | INTEGER | Internal market identifier |
+| market_name | VARCHAR | Market name |
+| district | VARCHAR | District |
+| state | VARCHAR | State |
+| external_market_id | VARCHAR | Public-data provider market identifier |
+| data_source | VARCHAR | External data provider |
+| mapping_status | VARCHAR | Verified, Pending, or Unverified |
+
+### 2.5 Calendar Table
+
+**Purpose:** Supports date-based analysis and reporting.
+
+| Column | Data Type | Description |
+|---|---|---|
+| date_id | DATE | Calendar date |
+| day | INTEGER | Day of month |
+| month | INTEGER | Month number |
+| month_name | VARCHAR | Month name |
+| quarter | INTEGER | Financial/calendar quarter, as defined |
+| year | INTEGER | Calendar year |
+| financial_year | VARCHAR | Financial year |
+
+### 2.6 Daily_Public_Price Table
+
+**Purpose:** Stores public market price information for comparison with factory procurement prices.
+
+| Column | Data Type | Description |
+|---|---|---|
+| public_price_id | VARCHAR | Unique public price record identifier |
+| market_id | INTEGER | Internal market reference |
+| commodity | VARCHAR | Commodity name |
+| price_date | DATE | Market price date |
+| minimum_price | DECIMAL | Minimum reported price |
+| maximum_price | DECIMAL | Maximum reported price |
+| modal_price | DECIMAL | Modal reported price |
+| arrival_quantity | DECIMAL | Reported arrivals, where available |
+| arrival_unit | VARCHAR | Arrival measurement unit |
+| source_name | VARCHAR | Public data provider |
+| extraction_date | TIMESTAMP | Data extraction timestamp |
+
+### 2.7 Proposed Table Relationships
+
+The proposed relationships are:
+
+- Farmers (1) → Purchases (Many)
+- Brokers (1) → Purchases (Many)
+- Markets (1) → Purchases (Many), where market mapping is available.
+- Calendar (1) → Purchases (Many)
+- Markets (1) → Daily_Public_Price (Many)
+- Calendar (1) → Daily_Public_Price (Many)
+
+### 2.8 Key Constraints
+
+- Every purchase must have a unique internal purchase identifier.
+- Foreign-key references must point to valid master records where applicable.
+- Original source identifiers must be retained.
+- Date fields must use standardized date formats.
+- Quantity and rate values must use consistent units in analytical calculations.
+- Public market records must retain their original source and extraction metadata.
+
+The final physical schema, constraints, and nullable-field definitions will be confirmed against the actual source files before implementation.
 
 ## 3. Data Architecture
 
@@ -213,6 +411,103 @@ All measures will be defined once and calculated in a centralized location to ma
 
 Calculations involving unresolved business rules will remain pending client clarification.
 
+## Business Measures and Calculation Logic
+
+This section defines the proposed calculation methodology for the primary procurement and market comparison measures.
+
+### 4.1 Total Purchase Quantity
+
+Total Purchase Quantity = SUM(Standardized Purchase Quantity)
+
+Reported in kilograms or quintals, with the selected unit clearly identified.
+
+### 4.2 Total Purchase Value
+
+Total Purchase Value = SUM(Comparable Purchase Quantity × Standardized Purchase Rate)
+
+The quantity and rate must use compatible units.
+
+### 4.3 Weighted Average Purchase Rate
+
+Weighted Average Purchase Rate =
+
+SUM(Purchase Quantity × Purchase Rate) / SUM(Purchase Quantity)
+
+The calculation must use a consistent quantity basis across all included transactions.
+
+### 4.4 Farmer-Wise Purchase Analysis
+
+Measures include:
+- Total quantity purchased per farmer.
+- Total purchase value per farmer.
+- Average purchase rate per farmer.
+- Number of purchase transactions per farmer.
+
+### 4.5 Broker-Wise Purchase Analysis
+
+Measures include:
+- Total purchase quantity per broker.
+- Total purchase value per broker.
+- Average purchase rate per broker.
+- Transaction count per broker.
+
+### 4.6 Moisture-Based Weight Deduction
+
+Proposed business rule:
+
+- Standard moisture baseline: 8%.
+- Deduction: 1% of gross weight for each full percentage point above the baseline.
+
+Proposed calculation:
+
+Deduction Percentage = MAX(0, FLOOR(Moisture Percentage - 8))
+
+Deduction Quantity = Gross Quantity × Deduction Percentage / 100
+
+Net Quantity = Gross Quantity - Deduction Quantity
+
+**Pending Client Confirmation:**
+- Treatment of fractional moisture values.
+- Rounding methodology.
+- Whether other deductions are applied before or after moisture deduction.
+- Whether the rule applies uniformly to all grades.
+
+### 4.7 Market Price Comparison
+
+Price Difference = Factory Purchase Rate - Market Benchmark Rate
+
+Financial Difference = Price Difference × Comparable Purchase Quantity
+
+Positive values indicate procurement above the selected benchmark. Negative values indicate procurement below the benchmark.
+
+Market benchmark selection must follow the approved grade-to-price mapping.
+
+### 4.8 Payment Analysis
+
+Subject to availability and validation of payment dates:
+
+Payment Delay = Actual Payment Date - Purchase Date
+
+Potential measures:
+- Average payment delay.
+- Median payment delay.
+- Outstanding payment value.
+- Pending payment count.
+- Farmer-wise payment status.
+
+These measures will only be included where the source data supports reliable calculation.
+
+### 4.9 Calculation Consistency
+
+All financial measures must:
+- Use standardized units.
+- Exclude records that are not eligible for the relevant calculation.
+- Retain documented treatment of missing values.
+- Use consistent aggregation logic.
+- Be traceable to the underlying purchase transactions.
+
+Final business calculations remain subject to client approval.
+
 ## 5. Data Quality Checks
 
 The system will implement automated data quality checks to ensure the accuracy, consistency and reliability of client and public market data.
@@ -254,6 +549,153 @@ The system will implement automated data quality checks to ensure the accuracy, 
 - Ensure that no source records are silently dropped.
 - Generate a row-level reconciliation report containing source file, transaction identifier, processing status and correction or exclusion reason.
 
+
+## Row-Level Reconciliation and Audit Trail
+
+HarvestIQ maintains a source-to-output reconciliation mechanism to ensure that every row from the twelve monthly purchase files is accounted for.
+
+## Public Market Data Integration
+
+### 5.1 Data Source
+
+HarvestIQ proposes using publicly available agricultural market data from Agmarknet, accessed through the applicable CEDA data interface where available.
+
+The objective is to compare factory procurement prices against publicly reported market prices.
+
+### 5.2 Market Identification
+
+Market records will be mapped using:
+- Commodity identifier.
+- State identifier.
+- District identifier.
+- Market identifier.
+- Reporting date.
+
+The initial market scope includes Rajkot and Gondal markets in Gujarat, subject to verification of external market identifiers.
+
+### 5.3 Data Fields
+
+The following information is expected to be collected where available:
+
+| Field | Description |
+|---|---|
+| Commodity | Reported agricultural commodity |
+| State | State name |
+| District | District name |
+| Market | APMC market name |
+| Date | Market reporting date |
+| Minimum Price | Minimum reported price |
+| Maximum Price | Maximum reported price |
+| Modal Price | Modal reported price |
+| Arrivals | Reported commodity arrivals |
+
+### 5.4 Extraction Process
+
+The proposed extraction workflow:
+
+1. Identify the required commodity.
+2. Verify state, district and market identifiers.
+3. Define the requested historical date range.
+4. Submit the API request.
+5. Validate the response status and structure.
+6. Check for missing or incomplete records.
+7. Standardize the returned fields.
+8. Store the data with source and extraction metadata.
+9. Reconcile the extracted records against the requested market and date coverage.
+
+### 5.5 Market Data Availability
+
+Public market data availability is dependent on the reporting practices and historical coverage of the external provider.
+
+HarvestIQ will not assume that every market reports prices on every calendar date.
+
+Missing market dates will be identified and reported separately.
+
+No missing prices will be silently replaced with zero or an unrelated market's price.
+
+### 5.6 Extraction Failure Handling
+
+| Condition | Handling |
+|---|---|
+| HTTP 404 | Verify endpoint, identifiers and request parameters |
+| Empty response | Record the requested market and date range as having no returned data |
+| Request timeout | Retry according to the configured retry policy |
+| Invalid response structure | Log the error and flag the extraction |
+| Missing market dates | Record coverage gaps |
+| Incorrect market mapping | Hold the affected records pending verification |
+
+### 5.7 Data Provenance
+
+Every public market record should retain:
+- Original source name.
+- External market identifier.
+- Commodity identifier.
+- Original reported date.
+- Extraction timestamp.
+- Original response or source reference, where retention is permitted.
+
+### 5.8 Current Limitations
+
+Public market extraction and historical coverage are still subject to verification.
+
+Rajkot market-data extraction issues have been encountered during development.
+
+The availability of the required historical records, correctness of market identifiers, and completeness of returned responses must be verified before market comparisons are treated as complete.
+
+### 3.1 Reconciliation Categories
+
+Each source row receives one of the following processing statuses:
+
+| Status | Description |
+|---|---|
+| Loaded | Record successfully processed without modification |
+| Corrected | Record processed after a documented correction |
+| Excluded | Record not included in analytical output, with a documented reason |
+
+### 3.2 Reconciliation Formula
+
+For each monthly file:
+
+Source Row Count = Loaded Rows + Corrected Rows + Excluded Rows
+
+The reconciliation difference must equal zero.
+
+### 3.3 Row-Level Audit Fields
+
+The processing audit will maintain the following information:
+
+| Field | Description |
+|---|---|
+| source_file_id | Unique source file reference |
+| source_filename | Original filename |
+| source_row_number | Original row position |
+| source_record_id | Original transaction identifier, if available |
+| processing_status | Loaded, Corrected, or Excluded |
+| original_values | Relevant original field values |
+| corrected_values | Values after transformation |
+| correction_reason | Explanation of correction |
+| exclusion_reason | Explanation of exclusion |
+| processed_record_id | Corresponding analytical record identifier |
+| processed_at | Processing timestamp |
+
+### 3.4 Duplicate Handling
+
+Potential duplicates will be identified using available transaction identifiers and relevant business fields.
+
+Duplicate detection does not automatically imply exclusion.
+
+Records will be reviewed to distinguish:
+- Exact duplicate entries.
+- Repeated legitimate purchases.
+- Records with similar attributes but different transaction identifiers.
+
+Any exclusion must have a documented reason.
+
+### 3.5 Reconciliation Reporting
+
+Actual record counts will be populated after reconciliation against the received files.
+
+No estimated values will be used in the final reconciliation report.
 
 ### 5.5 Public Market Data Validation
 
@@ -426,3 +868,28 @@ Any changes requested by the client will be documented with their estimated impa
 The project team must respond to a change request within two working days, as specified in the BRD.
 
 All approved decisions and changes will be maintained in the repository decision log.
+
+## First-Slice Acceptance Criteria
+
+The first implementation slice will be used to validate the proposed data architecture, processing methodology, reconciliation logic and public market integration.
+
+### Acceptance Criteria
+
+| ID | Acceptance Criteria | Expected Result |
+|---|---|---|
+| AC01 | Source file inventory | All 12 monthly files identified |
+| AC02 | Source row counting | Actual source row counts recorded |
+| AC03 | Row-level traceability | Every source row has a processing status |
+| AC04 | Reconciliation | Source and processing counts reconcile |
+| AC05 | Data validation | Validation results documented |
+| AC06 | Business transformations | Approved calculations applied consistently |
+| AC07 | Market data integration | One agreed market-data slice processed and coverage reported |
+| AC08 | Error handling | Failed and incomplete records documented |
+| AC09 | Auditability | Corrections and exclusions traceable to source records |
+| AC10 | Client review | First-slice output submitted for review |
+
+### Approval Gate
+
+Development beyond the first agreed slice will remain on hold until the client reviews and approves the submitted design and first-slice scope.
+
+Any changes to the approved business rules, data structure or processing methodology will be documented before implementation.
