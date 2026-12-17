@@ -417,8 +417,8 @@ Sales transactions must not be included in purchase quantity or purchase-rate me
 | 1 Man | 20 kg | Confirm against client records |
 | 1 Quintal | 100 kg | Standard conversion |
 | 1 Man | 0.2 Quintal | Derived conversion |
-| Rate below ₹3,000 | Rate per Man; multiply by 5 to obtain rate per Quintal | Client confirmation required |
-| Rate ₹3,000 or above | Rate per Quintal | Client confirmation required |
+| Rate below ₹3,000 | Potentially recorded per Man; multiply by 5 to obtain rate per Quintal | Pending client confirmation |
+| Rate ₹3,000 or above | Potentially recorded per Quintal | Pending client confirmation |
 
 Original quantity, unit and rate must be retained. Ambiguous records must be flagged rather than silently converted.
 
