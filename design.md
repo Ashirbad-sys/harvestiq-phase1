@@ -422,35 +422,66 @@ Sales transactions must not be included in purchase quantity or purchase-rate me
 
 Original quantity, unit and rate must be retained. Ambiguous records must be flagged rather than silently converted.
 
-### 6.3 Moisture Analysis
+### 6.3 Moisture Analysis and Normalization
 
-The proposed standard moisture baseline is 8%.
+The client has confirmed that transactions must be compared with market prices using a common moisture basis.
 
-Proposed calculation, subject to client approval:
+**Client-confirmed rules:**
 
-`Deduction Percentage = MAX(0, FLOOR(Moisture % − 8))`
+1. Records with numeric moisture values must retain their original recorded moisture percentage.
+2. Records with moisture recorded as `High` must be assigned a moisture value of 12%.
+3. Every record assigned 12% due to the `High` label must carry a separate exception flag, such as `moisture_assumed_high = True`.
+4. Original moisture values must be preserved for traceability.
 
-`Expected Deduction Quantity = Gross Quantity × Deduction Percentage / 100`
+**Common moisture comparison basis:**
 
-`Expected Net Quantity = Gross Quantity − Expected Deduction Quantity`
+The existing design proposes an 8% standard moisture baseline. This baseline is not yet explicitly confirmed by the client.
 
-The source contains both numeric moisture values and text such as `High`, as well as deduction values with differing representations. The following must be confirmed before calculation:
+The final rate-normalization formula and reference moisture basis must be established before production benchmarking. Purchase rates and market benchmark prices must be expressed on the same moisture basis before calculating price differences.
 
-- Interpretation of `High` or other non-numeric moisture entries.
-- Whether fractional percentage points are rounded, floored or treated proportionally.
-- Whether `DEDUCTION_KG` is a weight, percentage or another deduction representation.
-- Rounding method and applicable grade-specific rules.
-- Whether other deductions are applied before or after moisture deductions.
+**Weight deduction treatment:**
 
-Recorded deductions and calculated expected deductions must be stored separately.
+A deduction recorded as `1%` must be interpreted as 1% of the transaction weight.
+
+`Deduction Weight = Gross Purchase Weight × 1 / 100`
+
+`Net Purchase Weight = Gross Purchase Weight − Deduction Weight`
+
+The recorded deduction and calculated deduction must be stored separately.
+
+Transactions with missing, invalid or ambiguous moisture values must be flagged rather than silently assigned a value.
 
 ### 6.4 Market Price Comparison
 
-`Price Difference = Factory Purchase Rate − Approved Market Benchmark Rate`
+HarvestIQ will compare factory procurement rates against the appropriate public APMC market benchmark.
+
+**Client-confirmed market selection rules:**
+
+| Purchase Location | Benchmark Market |
+|---|---|
+| Gondal Yard | Gondal APMC |
+| Gate Purchases | Rajkot APMC |
+
+The benchmark market must be selected using the recorded purchase location.
+
+**Broker transaction treatment:**
+
+- Broker purchases must follow the same market-comparison methodology as other purchases.
+- Broker commission of 1% is paid separately and is not part of the procurement rate.
+- Broker commission must not be added to the recorded purchase rate when calculating market price differences.
+- Where commission information is available, it may be retained separately for reference and audit purposes.
+
+**Benchmarking calculations:**
+
+`Price Difference = Normalized Factory Purchase Rate − Normalized Market Benchmark Rate`
 
 `Financial Difference = Price Difference × Comparable Purchase Quantity`
 
-The current design proposes Rajkot APMC as the benchmark and grade-wise selection of maximum, modal or minimum prices. The benchmark market and grade mapping must be approved before implementation. Comparisons must use compatible rate units, comparable dates and an agreed moisture basis.
+Both factory purchase rates and public market prices must be expressed in compatible units and on the same approved moisture basis.
+
+The market price selection methodology (modal price or grade-specific price) remains subject to clarification.
+
+Missing market observations must not be replaced with unrelated market prices.
 
 ### 6.5 Payment Analysis
 
@@ -529,17 +560,25 @@ Final library selections must comply with the applicable project requirements.
 
 ### 9.2 Pending Client Clarifications
 
-| No. | Clarification required | Status |
+The following items remain unresolved and require further client clarification or verification.
+
+| No. | Clarification Required | Status |
 |---|---|---|
-| 1 | What value should be assigned to moisture recorded as `High` without a numeric value? | Pending |
-| 2 | Should broker purchases follow the same market-comparison methodology as farmer purchases? | Pending |
-| 3 | Does a deduction recorded as `1%` represent a weight deduction or one moisture percentage point? | Pending |
-| 4 | Which APMC should be used as the benchmark for purchases at the Gondal yard? | Pending |
-| 5 | Should the benchmark use modal price for every grade or grade-specific minimum / modal / maximum prices? | Pending |
-| 6 | Are payment dates and payment status reliable enough for payment-delay analysis? | Pending verification |
-| 7 | Should the ₹3,000 rate-classification threshold apply to every transaction type and record? | Pending |
-| 8 | Are `Purchase`, `PUR` and `Kapas Kharidi` equivalent transaction types? | Pending |
-| 9 | How should repeated transaction IDs with conflicting values be resolved? | Pending |
+| 1 | Are `Purchase`, `PUR` and `Kapas Kharidi` equivalent transaction types? | Pending |
+| 2 | How should the 11 conflicting repeated transaction IDs be resolved? | Pending |
+| 3 | Should the ₹3,000 rate-classification threshold apply to every transaction type and record? | Pending |
+| 4 | Should the benchmark use modal prices for every grade or grade-specific minimum, modal or maximum prices? | Pending |
+| 5 | Are payment dates and payment status reliable enough for payment-delay analysis? | Pending verification |
+| 6 | Is the proposed 8% reference moisture basis approved for market-price normalization? | Pending |
+| 7 | What exact moisture-based rate-normalization formula should be applied? | Pending |
+
+The following matters have already been clarified by the client and must be treated as confirmed business rules:
+
+- `High` moisture is assigned 12% and flagged.
+- Broker commission of 1% is excluded from the procurement rate.
+- A `1%` deduction represents 1% of transaction weight.
+- Gondal Yard purchases are benchmarked against Gondal APMC.
+- Gate purchases are benchmarked against Rajkot APMC.
 
 ### 9.3 Implementation Dependencies
 
