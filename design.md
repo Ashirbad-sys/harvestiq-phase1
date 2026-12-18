@@ -435,7 +435,9 @@ The client has confirmed that transactions must be compared with market prices u
 
 **Common moisture comparison basis:**
 
-Per client confirmation, all purchase rates and market benchmark prices must be standardized onto a single **12% moisture basis** before comparing rates and calculating price differences.
+- All purchase rates and market benchmark rates must be normalized to a common moisture comparison basis of 12%.
+- Records containing High moisture must be assigned 12% and flagged.
+- Original moisture values must be preserved.
 
 **Weight deduction treatment:**
 
@@ -567,7 +569,8 @@ The following items remain unresolved and require further client clarification o
 | 3 | Should the ₹3,000 rate-classification threshold apply to every transaction type and record? | Pending |
 | 4 | Should the benchmark use modal prices for every grade or grade-specific minimum, modal or maximum prices? | Pending |
 | 5 | Are payment dates and payment status reliable enough for payment-delay analysis? | Pending verification |
-| 6 | What exact moisture-based rate-normalization formula should be applied? | Pending |
+| 6 | 12%  moisture basis approved for market-price normalization | confirmed |
+| 7 | What exact moisture-based rate-normalization formula should be applied? | Pending |
 
 The following matters have already been clarified by the client and must be treated as confirmed business rules:
 

@@ -48,7 +48,7 @@ The following items require further clarification and must not be treated as con
 
 | ID | Pending Decision | Status |
 |---|---|---|
-| P-01 | Approval of the proposed 8% standard moisture reference basis | Pending |
+| P-01 | 12% standard moisture comparison basis | Confirmed |
 | P-02 | Exact moisture-based rate-normalization formula | Pending |
 | P-03 | Interpretation of the ₹3,000 rate threshold | Pending |
 | P-04 | Selection of modal or grade-specific APMC prices | Pending |
