@@ -7,7 +7,7 @@
 **Document status:** Draft — Pending Client Approval  
 **Data period:** December 2025 – November 2026  
 **Reconciliation basis:** 12 monthly CSV files supplied in `SCGP_kapas_purchases_Dec25_Nov26.zip`  
-**Last updated:** 17 December 2026
+**Last updated:** 18 December 2026
 
 ---
 
@@ -435,9 +435,7 @@ The client has confirmed that transactions must be compared with market prices u
 
 **Common moisture comparison basis:**
 
-The existing design proposes an 8% standard moisture baseline. This baseline is not yet explicitly confirmed by the client.
-
-The final rate-normalization formula and reference moisture basis must be established before production benchmarking. Purchase rates and market benchmark prices must be expressed on the same moisture basis before calculating price differences.
+Per client confirmation, all purchase rates and market benchmark prices must be standardized onto a single **12% moisture basis** before comparing rates and calculating price differences.
 
 **Weight deduction treatment:**
 
@@ -569,11 +567,11 @@ The following items remain unresolved and require further client clarification o
 | 3 | Should the ₹3,000 rate-classification threshold apply to every transaction type and record? | Pending |
 | 4 | Should the benchmark use modal prices for every grade or grade-specific minimum, modal or maximum prices? | Pending |
 | 5 | Are payment dates and payment status reliable enough for payment-delay analysis? | Pending verification |
-| 6 | Is the proposed 8% reference moisture basis approved for market-price normalization? | Pending |
-| 7 | What exact moisture-based rate-normalization formula should be applied? | Pending |
+| 6 | What exact moisture-based rate-normalization formula should be applied? | Pending |
 
 The following matters have already been clarified by the client and must be treated as confirmed business rules:
 
+- All rates are standardized onto a single 12% moisture basis for comparison.
 - `High` moisture is assigned 12% and flagged.
 - Broker commission of 1% is excluded from the procurement rate.
 - A `1%` deduction represents 1% of transaction weight.
@@ -635,6 +633,14 @@ Development beyond the agreed first implementation slice remains subject to clie
 
 All client-requested changes must be documented with their expected impact, effort and risk. Approved decisions affecting calculations, source treatment or dashboard measures must be reflected in this document and the repository decision log.
 
+## 12. Decision Log
+
+| ID | Date | Topic | Confirmed Rule | Approved By |
+|---|---|---|---|---|
+| D01 | 18 Dec 2026 | Moisture basis & `High` | All rates are put on one **12% moisture basis** for comparison (superseding the earlier 8% draft). Rows marked `High` moisture use **12%** and are flagged (`moisture_assumed_high = True`). | Hetal Patel |
+| D02 | 18 Dec 2026 | Broker purchases | Use the same market-comparison methodology as farmer purchases. The **1% broker commission** is not part of the price and is excluded from the rate. | Hetal Patel |
+| D03 | 18 Dec 2026 | `1%` deduction | Treat `"1%"` in `DEDUCTION_KG` as **1% of weight** (`Gross Purchase Weight × 1 / 100`). | Hetal Patel |
+| D04 | 18 Dec 2026 | Benchmark APMC mapping | Use **Gondal APMC** for purchases at the **Gondal yard**, and **Rajkot APMC** for **gate purchases**. | Hetal Patel |
 ---
 
 **End of Document**
